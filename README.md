@@ -15,7 +15,7 @@ This starter intentionally uses only the standard Java library and does not add 
 From this `shelfwise` folder in PowerShell:
 
 ```powershell
-javac -d out (Get-ChildItem -Recurse src/main/java -Filter *.java | ForEach-Object FullName)
+javac --release 17 -d out (Get-ChildItem -Recurse src/main/java -Filter *.java | ForEach-Object FullName)
 java -cp out shelfwise.Main
 ```
 
@@ -35,3 +35,4 @@ Commit focused changes with descriptive messages. Before sharing changes, pull t
 ## Project status
 
 Workspace setup only. No library behavior has been implemented yet.
+
