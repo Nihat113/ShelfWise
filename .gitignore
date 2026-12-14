@@ -1,0 +1,14 @@
+# Compiled Java output
+out/
+*.class
+
+# Local simulation state and logs
+data/*
+!data/.gitkeep
+*.log
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
