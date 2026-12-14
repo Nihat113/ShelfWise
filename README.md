@@ -30,7 +30,7 @@ The current `Main` is only a starter entry point. Replace or extend it as the te
 
 ## Team Git workflow
 
-Commit focused changes with descriptive messages. Before sharing changes, pull the latest team work and resolve conflicts with the relevant teammate. This folder is a local Git repository; add the team’s chosen remote after deciding where the team will host it.
+Commit focused changes with descriptive messages. Before sharing changes, pull the latest team work and resolve conflicts with the relevant teammate. This folder is linked to the team’s GitHub repository. Once teammates are invited, they can clone it from `https://github.com/Nihat113/ShelfWise.git`.
 
 ## Project status
 
