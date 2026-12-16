@@ -1,5 +1,6 @@
 package shelfwise.desk;
 
+import shelfwise.exception.InsufficientCopiesException;
 import shelfwise.model.LibraryRequest;
 import shelfwise.model.RequestType;
 import shelfwise.service.InventoryManager;
@@ -12,9 +13,9 @@ public class AcademicServicesDesk implements IDesk {
     }
 
     @Override
-    public void handle(LibraryRequest request, InventoryManager inventory) {
+    public void handle(LibraryRequest request, InventoryManager inventory)
+            throws InsufficientCopiesException {
         inventory.removeCopies(request.getRequiredCopies());
         inventory.addIncome(request.getFee());
     }
 }
-

@@ -1,5 +1,6 @@
 package shelfwise.desk;
 
+import shelfwise.exception.InsufficientCopiesException;
 import shelfwise.model.LibraryRequest;
 import shelfwise.model.RequestType;
 import shelfwise.model.ReturnRequest;
@@ -15,7 +16,8 @@ public class CirculationDesk implements IDesk {
     }
 
     @Override
-    public void handle(LibraryRequest request, InventoryManager inventory) {
+    public void handle(LibraryRequest request, InventoryManager inventory)
+            throws InsufficientCopiesException {
         if (request instanceof ReturnRequest returnRequest) {
             inventory.addCopies(returnRequest.getBook(), 1);
         } else {
