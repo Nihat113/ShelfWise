@@ -67,7 +67,7 @@ public class ConsoleMenu {
 
     private void renderMenu() {
         clearScreen();
-        int width = Math.min(74, Math.max(52, terminalWidth() - 4));
+        int width = Math.min(74, Math.max(40, terminalWidth() - 4));
         int inner = width - 2;
         String[] rows = {
                 menuRow("1  Pending requests", "5  Activity log", inner),
@@ -116,7 +116,7 @@ public class ConsoleMenu {
     }
 
     private int terminalWidth() {
-        return readDimension("COLUMNS", 80, 52, 120);
+        return readDimension("COLUMNS", 80, 40, 120);
     }
 
     private int terminalHeight() {
