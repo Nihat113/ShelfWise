@@ -4,8 +4,10 @@ import shelfwise.exception.InsufficientBudgetException;
 import shelfwise.io.LibraryStateRepository;
 import shelfwise.logging.EventLog;
 import shelfwise.model.Book;
+import shelfwise.model.CourseReadingPackRequest;
 import shelfwise.model.LibraryRequest;
 import shelfwise.model.LogEntry;
+import shelfwise.model.ReturnRequest;
 import shelfwise.service.LibraryEngine;
 import shelfwise.service.LibraryStatistics;
 import shelfwise.service.RequestGenerator;
@@ -92,11 +94,13 @@ public class ConsoleMenu {
         System.out.print("\n" + center("Choice (1-9): ", terminalWidth()));
     }
     private String menuRow(String left, String right, int innerWidth) {
-        int columnWidth = innerWidth / 2;
-        String row = String.format("%-" + columnWidth + "s%-" + (innerWidth - columnWidth) + "s", left, right);
+        int gap = 2;
+        int leftWidth = (innerWidth - gap) / 2;
+        int rightWidth = innerWidth - gap - leftWidth;
+        String row = String.format("%-" + leftWidth + "s" + " ".repeat(gap)
+                + "%-" + rightWidth + "s", left, right);
         return row.length() <= innerWidth ? row : row.substring(0, innerWidth);
     }
-
     private void printBoxLine(String text, int width) {
         int inner = width - 2;
         String value = text.length() > inner ? text.substring(0, inner) : text;
@@ -143,11 +147,23 @@ public class ConsoleMenu {
             System.out.println("No pending requests.");
             return;
         }
-        pending.forEach(r -> System.out.printf("%s %s | %s (%s) | %s%n", r.getId(), r.getType(),
-                r.getMember().name(), r.getMember().id(), r.getRequiredCopies().keySet().stream()
-                        .map(Book::title).toList()));
+        for (LibraryRequest request : pending) {
+            List<Book> requestedBooks;
+            if (request instanceof ReturnRequest returned) {
+                requestedBooks = List.of(returned.getBook());
+            } else if (request instanceof CourseReadingPackRequest pack) {
+                requestedBooks = pack.getBooks();
+            } else {
+                requestedBooks = List.copyOf(request.getRequiredCopies().keySet());
+            }
+            String detail = requestedBooks.stream().map(Book::title).collect(java.util.stream.Collectors.joining(", "));
+            if (request instanceof ReturnRequest returned) {
+                detail += " (" + returned.getLateDays() + " late days)";
+            }
+            System.out.printf("%s %s | %s (%s) | %s%n", request.getId(), request.getType(),
+                    request.getMember().name(), request.getMember().id(), detail);
+        }
     }
-
     private void processNext() {
         LibraryEngine.Result result = engine.processNext();
         System.out.println((result.success() ? "[OK] " : "[INFO] ") + result.message());
@@ -225,3 +241,4 @@ public class ConsoleMenu {
         input.nextLine();
     }
 }
+

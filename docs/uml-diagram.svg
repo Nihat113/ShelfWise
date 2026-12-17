@@ -7,7 +7,7 @@
 <rect x="390" y="330" width="230" height="90" rx="8" class="box"/><text x="505" y="363" text-anchor="middle" class="name">BorrowRequest</text><text x="410" y="393" class="body">book, borrow fee</text>
 <rect x="650" y="330" width="230" height="90" rx="8" class="box"/><text x="765" y="363" text-anchor="middle" class="name">ReturnRequest</text><text x="670" y="393" class="body">book, lateDays, fine</text>
 <rect x="910" y="330" width="230" height="90" rx="8" class="box"/><text x="1025" y="363" text-anchor="middle" class="name">ReservationRequest</text><text x="930" y="393" class="body">book, reservation fee</text>
-<rect x="1160" y="330" width="220" height="110" rx="8" class="box"/><text x="1270" y="363" text-anchor="middle" class="name">CourseReadingPack</text><text x="1180" y="393" class="body">2–3 books, pack fee</text>
+<rect x="1160" y="330" width="220" height="110" rx="8" class="box"/><text x="1270" y="363" text-anchor="middle" class="name" style="font-size:16px">CourseReadingPackRequest</text><text x="1180" y="393" class="body">2–3 books, pack fee</text>
 <!-- services -->
 <rect x="40" y="650" width="300" height="150" rx="8" class="box service"/><text x="190" y="682" text-anchor="middle" class="name">InventoryManager</text><line x1="40" y1="694" x2="340" y2="694" class="sep"/><text x="55" y="720" class="body">Map&lt;Book,Integer&gt; copies</text><text x="55" y="742" class="body">BigDecimal budget</text><text x="55" y="774" class="body">check/remove/add/order copies</text>
 <rect x="390" y="650" width="250" height="150" rx="8" class="box"/><text x="515" y="682" text-anchor="middle" class="name">&lt;&lt;interface&gt;&gt; IDesk</text><text x="410" y="720" class="body">canHandle(request)</text><text x="410" y="746" class="body">handle(request, inventory)</text>
@@ -29,3 +29,4 @@
 <path d="M865 850 L515 800" class="line"/><text x="680" y="823" class="body">selects desk</text>
 <path d="M990 850 L275 800" class="line"/><text x="1030" y="835" class="body">menu uses queue / engine / inventory</text>
 </svg>
+
