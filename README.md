@@ -1,38 +1,38 @@
 # ShelfWise
 
-Team workspace for the CSCI 1202 Programming Principles II term project.
+Console-based library simulation for the CSCI 1202 Programming Principles II term project.
 
 ## Requirements
 
-- JDK 17 or later (includes `java` and `javac`)
-- Git
-- Any Java editor or IDE; VS Code with the Java extensions or IntelliJ IDEA are both suitable
+- JDK 17 or later (`java` and `javac`)
+- Git (for team collaboration)
+- No external Java libraries are used
 
-This starter intentionally uses only the standard Java library and does not add a build tool. The source layout uses Java packages and can be compiled from a terminal.
+## Compile and run
 
-## Run
-
-From this `shelfwise` folder in PowerShell:
+From the repository root in PowerShell:
 
 ```powershell
 javac --release 17 -d out (Get-ChildItem -Recurse src/main/java -Filter *.java | ForEach-Object FullName)
 java -cp out shelfwise.Main
 ```
 
-The current `Main` is only a starter entry point. Replace or extend it as the team agrees on the design.
+To load a saved state at startup, pass its file path:
 
-## Folders
+```powershell
+java -cp out shelfwise.Main data/library_save.txt
+```
 
-- `src/main/java/shelfwise/` - Java source code, grouped into packages
-- `data/` - local save files while developing (ignored by Git)
-- `docs/` - report notes and the UML diagram
-- `out/` - compiled classes (ignored by Git)
+The console menu can view and process requests, show inventory and budget, order books, display recent activity and statistics, and save or load state. The background request generator stops when you choose Exit.
 
-## Team Git workflow
+## Files created while running
 
-Commit focused changes with descriptive messages. Before sharing changes, pull the latest team work and resolve conflicts with the relevant teammate. This folder is linked to the team’s GitHub repository. Once teammates are invited, they can clone it from `https://github.com/Nihat113/ShelfWise.git`.
+- `data/activity.log` - append-only activity log
+- `data/library_save.txt` - state file created by Save State
+- `out/` - compiled Java classes
 
-## Project status
+The `data` and `out` directories are local runtime folders. The source code is under `src/main/java/shelfwise`, organized into `model`, `desk`, `service`, `logging`, `io`, and `ui` packages.
 
-Workspace setup only. No library behavior has been implemented yet.
+## Team workflow
 
+Pull the latest `main` branch before starting work. Commit focused changes, then push your branch or open a pull request according to the team’s agreement. Repository: https://github.com/Nihat113/ShelfWise
