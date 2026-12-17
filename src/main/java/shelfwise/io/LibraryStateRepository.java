@@ -92,7 +92,14 @@ public class LibraryStateRepository {
     }
 
     private static String serialize(LibraryRequest request) {
-        List<String> isbns = request.getRequiredCopies().keySet().stream().map(Book::isbn).toList();
+        List<String> isbns;
+        if (request instanceof ReturnRequest returned) {
+            isbns = List.of(returned.getBook().isbn());
+        } else if (request instanceof CourseReadingPackRequest pack) {
+            isbns = pack.getBooks().stream().map(Book::isbn).toList();
+        } else {
+            isbns = request.getRequiredCopies().keySet().stream().map(Book::isbn).toList();
+        }
         StringBuilder row = new StringBuilder("REQUEST\t").append(request.getType())
                 .append('\t').append(escape(request.getId()))
                 .append('\t').append(escape(request.getMember().id()))
@@ -152,3 +159,4 @@ public class LibraryStateRepository {
         return decoded.toString();
     }
 }
+
