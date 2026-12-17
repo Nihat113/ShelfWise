@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker><style>text{font-family:Arial,sans-serif;fill:#0f172a}.title{font-size:28px;font-weight:bold}.name{font-size:18px;font-weight:bold}.body{font-size:14px}.line{stroke:#334155;stroke-width:2;fill:none;marker-end:url(#arrow)}.box{fill:#f8fafc;stroke:#334155;stroke-width:2}.abstract{fill:#eff6ff}.service{fill:#ecfdf5}.control{fill:#fff7ed}.sep{stroke:#64748b;stroke-width:1}</style></defs>
+<text x="700" y="42" text-anchor="middle" class="title">ShelfWise UML Class Diagram</text>
+<!-- model -->
+<rect x="40" y="90" width="300" height="190" rx="8" class="box"/><text x="190" y="120" text-anchor="middle" class="name">&lt;&lt;record&gt;&gt; Book</text><line x1="40" y1="132" x2="340" y2="132" class="sep"/><text x="55" y="158" class="body">isbn, title, author, genre, price</text><line x1="40" y1="174" x2="340" y2="174" class="sep"/><text x="55" y="200" class="body">Genre: PROGRAMMING, SCIENCE,</text><text x="55" y="222" class="body">HISTORY, FICTION</text>
+<rect x="40" y="350" width="300" height="170" rx="8" class="box abstract"/><text x="190" y="380" text-anchor="middle" class="name">&lt;&lt;abstract&gt;&gt; LibraryRequest</text><line x1="40" y1="392" x2="340" y2="392" class="sep"/><text x="55" y="418" class="body">id, member, createdAt</text><line x1="40" y1="434" x2="340" y2="434" class="sep"/><text x="55" y="460" class="body">getType(), getRequiredCopies(),</text><text x="55" y="482" class="body">getFee()</text>
+<rect x="390" y="330" width="230" height="90" rx="8" class="box"/><text x="505" y="363" text-anchor="middle" class="name">BorrowRequest</text><text x="410" y="393" class="body">book, borrow fee</text>
+<rect x="650" y="330" width="230" height="90" rx="8" class="box"/><text x="765" y="363" text-anchor="middle" class="name">ReturnRequest</text><text x="670" y="393" class="body">book, lateDays, fine</text>
+<rect x="910" y="330" width="230" height="90" rx="8" class="box"/><text x="1025" y="363" text-anchor="middle" class="name">ReservationRequest</text><text x="930" y="393" class="body">book, reservation fee</text>
+<rect x="1160" y="330" width="220" height="110" rx="8" class="box"/><text x="1270" y="363" text-anchor="middle" class="name">CourseReadingPack</text><text x="1180" y="393" class="body">2–3 books, pack fee</text>
+<!-- services -->
+<rect x="40" y="650" width="300" height="150" rx="8" class="box service"/><text x="190" y="682" text-anchor="middle" class="name">InventoryManager</text><line x1="40" y1="694" x2="340" y2="694" class="sep"/><text x="55" y="720" class="body">Map&lt;Book,Integer&gt; copies</text><text x="55" y="742" class="body">BigDecimal budget</text><text x="55" y="774" class="body">check/remove/add/order copies</text>
+<rect x="390" y="650" width="250" height="150" rx="8" class="box"/><text x="515" y="682" text-anchor="middle" class="name">&lt;&lt;interface&gt;&gt; IDesk</text><text x="410" y="720" class="body">canHandle(request)</text><text x="410" y="746" class="body">handle(request, inventory)</text>
+<rect x="690" y="610" width="230" height="90" rx="8" class="box"/><text x="805" y="643" text-anchor="middle" class="name">CirculationDesk</text><text x="710" y="674" class="body">borrow / return</text>
+<rect x="690" y="720" width="230" height="90" rx="8" class="box"/><text x="805" y="753" text-anchor="middle" class="name">ReservationDesk</text><text x="710" y="784" class="body">reservations</text>
+<rect x="950" y="665" width="250" height="90" rx="8" class="box"/><text x="1075" y="698" text-anchor="middle" class="name">AcademicServicesDesk</text><text x="970" y="728" class="body">course reading packs</text>
+<rect x="40" y="850" width="250" height="90" rx="8" class="box control"/><text x="165" y="882" text-anchor="middle" class="name">RequestQueue</text><text x="60" y="912" class="body">FIFO, synchronized access</text>
+<rect x="390" y="850" width="260" height="90" rx="8" class="box control"/><text x="520" y="882" text-anchor="middle" class="name">RequestGenerator</text><text x="410" y="912" class="body">Runnable background thread</text>
+<rect x="730" y="850" width="270" height="90" rx="8" class="box control"/><text x="865" y="882" text-anchor="middle" class="name">LibraryEngine</text><text x="750" y="912" class="body">processNext(), restock()</text>
+<rect x="1080" y="850" width="290" height="90" rx="8" class="box control"/><text x="1225" y="882" text-anchor="middle" class="name">ConsoleMenu / Main</text><text x="1100" y="912" class="body">controls app and user interaction</text>
+<!-- relationships -->
+<path d="M190 350 L190 280" class="line"/><text x="200" y="317" class="body">catalog</text>
+<path d="M390 374 L340 410" class="line"/><path d="M650 374 L340 430" class="line"/><path d="M910 374 L340 450" class="line"/><path d="M1160 374 L340 470" class="line"/>
+<path d="M340 690 L390 690" class="line"/><text x="345" y="680" class="body">stock</text>
+<path d="M640 690 L690 655" class="line"/><path d="M640 720 L690 755" class="line"/><path d="M640 735 L950 710" class="line"/>
+<path d="M520 850 L240 520" class="line"/><text x="365" y="600" class="body">creates</text>
+<path d="M520 850 L165 850" class="line"/><text x="310" y="840" class="body">adds</text>
+<path d="M290 895 L730 895" class="line"/><text x="490" y="885" class="body">polls FIFO</text>
+<path d="M865 850 L515 800" class="line"/><text x="680" y="823" class="body">selects desk</text>
+<path d="M990 850 L275 800" class="line"/><text x="1030" y="835" class="body">menu uses queue / engine / inventory</text>
+</svg>
